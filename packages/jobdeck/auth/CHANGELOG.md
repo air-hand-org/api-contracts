@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/auth/v1.6.2...packages/jobdeck/auth/v1.6.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update module buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go to v1.36.12-20261204210525-474a40234d2e.2 ([#157](https://github.com/air-hand-org/api-contracts/issues/157)) ([f88ae1c](https://github.com/air-hand-org/api-contracts/commit/f88ae1cecd97fb27ebdb2aa191aafa625a513912))
+
 ## [1.6.2](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/auth/v1.6.1...packages/jobdeck/auth/v1.6.2) (2026-11-15)
 
 
