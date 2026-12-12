@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.6.4](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/auth/v1.6.3...packages/jobdeck/auth/v1.6.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update go module directive to v1.27.5 ([#163](https://github.com/air-hand-org/api-contracts/issues/163)) ([d2adbbf](https://github.com/air-hand-org/api-contracts/commit/d2adbbfd764f87ca3004fc52e2732208a56f0897))
+* **deps:** update module connectrpc.com/connect/v2 to v2.1.0 ([#169](https://github.com/air-hand-org/api-contracts/issues/169)) ([8e13575](https://github.com/air-hand-org/api-contracts/commit/8e13575ec3aac4d355ff79672d4565679fd0bb66))
+* **deps:** update module google.golang.org/grpc to v1.85.1 ([#170](https://github.com/air-hand-org/api-contracts/issues/170)) ([b242a8c](https://github.com/air-hand-org/api-contracts/commit/b242a8cbcae1b473fad88cb3940b13e08f9ff8c6))
+
 ## [1.6.3](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/auth/v1.6.2...packages/jobdeck/auth/v1.6.3) (2026-12-08)
 
 
