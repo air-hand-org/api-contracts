@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.4](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/job/v1.3.3...packages/jobdeck/job/v1.3.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update dependency google.protobuf to 3.37.0 ([#174](https://github.com/air-hand-org/api-contracts/issues/174)) ([0b026e3](https://github.com/air-hand-org/api-contracts/commit/0b026e3ac4464a448fa5ea251894011a6c8eb112))
+* **deps:** update go module directive to v1.27.5 ([#163](https://github.com/air-hand-org/api-contracts/issues/163)) ([d2adbbf](https://github.com/air-hand-org/api-contracts/commit/d2adbbfd764f87ca3004fc52e2732208a56f0897))
+* **deps:** update module connectrpc.com/connect/v2 to v2.1.0 ([#169](https://github.com/air-hand-org/api-contracts/issues/169)) ([8e13575](https://github.com/air-hand-org/api-contracts/commit/8e13575ec3aac4d355ff79672d4565679fd0bb66))
+* **deps:** update module connectrpc.com/connect/v2 to v2.2.0 ([#175](https://github.com/air-hand-org/api-contracts/issues/175)) ([5b60c22](https://github.com/air-hand-org/api-contracts/commit/5b60c22e7ecf140487a2b147a2b60d82a5999982))
+* **deps:** update module google.golang.org/grpc to v1.85.1 ([#170](https://github.com/air-hand-org/api-contracts/issues/170)) ([b242a8c](https://github.com/air-hand-org/api-contracts/commit/b242a8cbcae1b473fad88cb3940b13e08f9ff8c6))
+* **deps:** update module google.golang.org/grpc to v1.86.0 ([#178](https://github.com/air-hand-org/api-contracts/issues/178)) ([14116e5](https://github.com/air-hand-org/api-contracts/commit/14116e5c8865e249c2355a5fe108870331d4bf7b))
+
 ## [1.3.3](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/job/v1.3.2...packages/jobdeck/job/v1.3.3) (2026-12-08)
 
 
