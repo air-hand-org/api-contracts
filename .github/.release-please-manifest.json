@@ -1,5 +1,5 @@
 {
-  "packages/jobdeck/auth": "1.6.4",
+  "packages/jobdeck/auth": "1.6.5",
   "packages/jobdeck/job": "1.3.4",
   "packages/jobdeck/bff": "1.0.1"
 }
