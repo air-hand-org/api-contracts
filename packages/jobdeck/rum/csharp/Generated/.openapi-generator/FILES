@@ -1,6 +1,9 @@
 Jobdeck.Rum.V1/Attributes/ValidateModelStateAttribute.cs
 Jobdeck.Rum.V1/Controllers/DefaultApi.cs
-Jobdeck.Rum.V1/Controllers/DefaultApiClient.cs
+Jobdeck.Rum.V1/Controllers/DefaultApi.metrics.js
 Jobdeck.Rum.V1/Models/AssetTiming.cs
+Jobdeck.Rum.V1/Models/AssetTiming.serialize.js
 Jobdeck.Rum.V1/Models/BrowserMetrics.cs
+Jobdeck.Rum.V1/Models/BrowserMetrics.serialize.js
 Jobdeck.Rum.V1/Models/WasmTiming.cs
+Jobdeck.Rum.V1/Models/WasmTiming.serialize.js

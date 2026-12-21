@@ -59,7 +59,6 @@ jobs:
           if [[ "$PACKAGE_PATH" == packages/jobdeck/rum ]]; then
             version="${RELEASE_TAG##*/v}"
             dotnet pack "$PACKAGE_PATH/csharp/Contracts.csproj" --configuration Release --output artifacts -p:Version="$version"
-            dotnet pack "$PACKAGE_PATH/csharp-server/Server.Contracts.csproj" --configuration Release --output artifacts -p:Version="$version"
           else
             dotnet pack "$PACKAGE_PATH/csharp/Contracts.csproj" --configuration Release --output artifacts
           fi

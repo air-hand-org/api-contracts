@@ -1,5 +1,6 @@
 OPENAPI_CONFIGS := $(shell find openapi -type f -name '*.openapitools.yaml' | sort)
 OPENAPI_OUTPUT_DIRS := $(shell awk '/^outputDir:/{print $$2}' $(OPENAPI_CONFIGS))
+RUM_PROJECT_DIR := packages/jobdeck/rum/csharp
 
 .PHONY: openapi-clean
 openapi-clean:
@@ -9,6 +10,7 @@ openapi-clean:
 			*) echo "refusing to clean unexpected OpenAPI output directory: $$output_dir" >&2; exit 1 ;; \
 		esac; \
 	done
+	@rm -f -- $(RUM_PROJECT_DIR)/wwwroot/metrics.js
 
 .PHONY: openapi-generate
 openapi-generate: openapi-clean
@@ -22,3 +24,9 @@ openapi-generate: openapi-clean
 		fi; \
 		mise exec -- openapi-generator-cli generate -c "$$config" || exit $$?; \
 	done
+	@mkdir -p $(RUM_PROJECT_DIR)/wwwroot
+	@export LC_ALL=C; { \
+		printf '%s\n\n' '// Generated from openapi/jobdeck/rum/v1/metrics.yaml; do not edit.' && \
+		cat $(RUM_PROJECT_DIR)/Generated/Jobdeck.Rum.V1/Models/*.serialize.js \
+		    $(RUM_PROJECT_DIR)/Generated/Jobdeck.Rum.V1/Controllers/*.metrics.js; \
+	} > $(RUM_PROJECT_DIR)/wwwroot/metrics.js

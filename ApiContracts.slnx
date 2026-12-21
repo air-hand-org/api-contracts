@@ -14,9 +14,6 @@
     <Project Path="packages/jobdeck/job/csharp/Contracts.csproj" />
   </Folder>
   <Folder Name="/packages/jobdeck/rum/" />
-  <Folder Name="/packages/jobdeck/rum/csharp-server/">
-    <Project Path="packages/jobdeck/rum/csharp-server/Server.Contracts.csproj" />
-  </Folder>
   <Folder Name="/packages/jobdeck/rum/csharp/">
     <Project Path="packages/jobdeck/rum/csharp/Contracts.csproj" />
   </Folder>

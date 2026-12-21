@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <Nullable>enable</Nullable>
     <AssemblyName>Jobdeck.Rum.Contracts</AssemblyName>
@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Generated/**/Attributes/*.cs;Generated/**/Controllers/DefaultApi.cs"/>
+    <FrameworkReference Include="Microsoft.AspNetCore.App"/>
     <None Include="../../../../LICENSE" Pack="true" PackagePath=""/>
   </ItemGroup>
 </Project>

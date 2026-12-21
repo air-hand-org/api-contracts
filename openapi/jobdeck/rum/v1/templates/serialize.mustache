@@ -1,0 +1,13 @@
+{{#models}}
+{{#model}}
+function serialize{{classname}}(value) {
+  if (value == null) return undefined;
+  return {
+{{#vars}}
+    ['{{{baseName}}}']: {{#isModel}}serialize{{dataType}}(value['{{{baseName}}}']){{/isModel}}{{^isModel}}value['{{{baseName}}}']{{/isModel}},
+{{/vars}}
+  };
+}
+
+{{/model}}
+{{/models}}

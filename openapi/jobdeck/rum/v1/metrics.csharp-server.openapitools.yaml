@@ -3,9 +3,12 @@ inputSpec: openapi/jobdeck/rum/v1/metrics.yaml
 outputDir: packages/jobdeck/rum/csharp/Generated
 templateDir: openapi/jobdeck/rum/v1/templates
 files:
-  client.mustache:
+  metrics.mustache:
     templateType: API
-    destinationFilename: Client.cs
+    destinationFilename: .metrics.js
+  serialize.mustache:
+    templateType: Model
+    destinationFilename: .serialize.js
 inlineSchemaNameMappings:
   BrowserMetrics_wasm: WasmTiming
 additionalProperties:
