@@ -69,14 +69,7 @@ jobs:
       - name: Build C# packages
         run: make cs-build
       - name: Test RUM module and published NuGet consumer
-        run: |
-          node --test tests/rum/metrics.test.mjs
-          work_dir=$(mktemp -d)
-          version=1.0.0-ci
-          dotnet pack packages/jobdeck/rum/csharp/Contracts.csproj -c Release -o "$work_dir/feed" -p:Version="$version"
-          dotnet restore tests/rum/Consumer.csproj --source "$work_dir/feed" --packages "$work_dir/packages" -p:RumPackageVersion="$version"
-          dotnet publish tests/rum/Consumer.csproj --no-restore -c Release -o "$work_dir/publish" -p:RumPackageVersion="$version"
-          mise exec -- node tests/rum/consumer.test.mjs "$work_dir/publish"
+        run: make rum-test
       - name: Check generated and formatted files
         run: |
           if [ -n "$(git status --porcelain)" ]; then

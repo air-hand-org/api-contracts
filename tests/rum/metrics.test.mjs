@@ -6,7 +6,7 @@ const path = 'packages/jobdeck/rum/csharp/wwwroot/metrics.js';
 const source = await readFile(path, 'utf8');
 const { reportBrowserMetrics } = await import(`data:text/javascript,${encodeURIComponent(source)}`);
 
-test('reports only contract fields and returns the original fetch promise', (t) => {
+test('reports only contract fields and returns the HTTP error response', async (t) => {
   const response = new Response(null, { status: 400 });
   const pending = Promise.resolve(response);
   const fetch = t.mock.method(globalThis, 'fetch', () => pending);
@@ -17,7 +17,7 @@ test('reports only contract fields and returns the original fetch promise', (t) 
     wasm: { durationMs: 0, framework: { ...timing, url: 'ignore' }, unexpected: true },
   };
 
-  assert.strictEqual(reportBrowserMetrics(metrics, 'token'), pending);
+  assert.strictEqual(await reportBrowserMetrics(metrics, 'token'), response);
   assert.equal(fetch.mock.callCount(), 1);
   const [url, options] = fetch.mock.calls[0].arguments;
   assert.equal(url, '/rum/v1/metrics');
@@ -31,8 +31,13 @@ test('reports only contract fields and returns the original fetch promise', (t) 
   });
 });
 
-test('rejects a missing CSRF token before sending anything', (t) => {
+test('rejects a missing CSRF token before sending anything', async (t) => {
   const fetch = t.mock.method(globalThis, 'fetch');
-  assert.throws(() => reportBrowserMetrics({ page: 'home', lcpMs: 0 }, ''), TypeError);
+  await assert.rejects(reportBrowserMetrics({ page: 'home', lcpMs: 0 }, ''), TypeError);
   assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('rejects if fetch fails', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('network failure'); });
+  await assert.rejects(reportBrowserMetrics({ page: 'home', lcpMs: 0 }, 'token'));
 });

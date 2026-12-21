@@ -6,7 +6,7 @@ RUM_PROJECT_DIR := packages/jobdeck/rum/csharp
 openapi-clean:
 	@for output_dir in $(OPENAPI_OUTPUT_DIRS); do \
 		case "$$output_dir" in \
-			packages/*) rm -rf -- "$$output_dir" ;; \
+			packages/*|artifacts/rum/typescript-fetch) rm -rf -- "$$output_dir" ;; \
 			*) echo "refusing to clean unexpected OpenAPI output directory: $$output_dir" >&2; exit 1 ;; \
 		esac; \
 	done
@@ -25,8 +25,7 @@ openapi-generate: openapi-clean
 		mise exec -- openapi-generator-cli generate -c "$$config" || exit $$?; \
 	done
 	@mkdir -p $(RUM_PROJECT_DIR)/wwwroot
-	@export LC_ALL=C; { \
-		printf '%s\n\n' '// Generated from openapi/jobdeck/rum/v1/metrics.yaml; do not edit.' && \
-		cat $(RUM_PROJECT_DIR)/Generated/Jobdeck.Rum.V1/Models/*.serialize.js \
-		    $(RUM_PROJECT_DIR)/Generated/Jobdeck.Rum.V1/Controllers/*.metrics.js; \
-	} > $(RUM_PROJECT_DIR)/wwwroot/metrics.js
+	mise exec -- esbuild \
+		openapi/jobdeck/rum/v1/browser.ts --bundle --platform=browser --format=esm --minify \
+		--banner:js='// Generated from openapi/jobdeck/rum/v1/metrics.yaml; do not edit.' \
+		--outfile=$(RUM_PROJECT_DIR)/wwwroot/metrics.js
