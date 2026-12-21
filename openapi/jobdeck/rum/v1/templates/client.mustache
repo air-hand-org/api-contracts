@@ -1,0 +1,36 @@
+{{>partial_header}}
+#nullable enable
+using System;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Text.Json.Serialization;
+using System.Threading;
+using System.Threading.Tasks;
+using {{modelPackage}};
+
+namespace {{packageName}}.Client;
+
+public sealed class BrowserMetricsClient(HttpClient httpClient)
+{
+{{#operations}}{{#operation}}
+    public async Task {{operationId}}Async(
+        {{#bodyParam}}{{dataType}} {{paramName}},{{/bodyParam}}
+        string csrfToken,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(csrfToken);
+        using var request = new HttpRequestMessage(HttpMethod.Post, "{{path}}")
+        {
+            {{#bodyParam}}Content = JsonContent.Create({{paramName}}, BrowserMetricsJsonContext.Default.{{dataType}}),{{/bodyParam}}
+        };
+{{#headerParams}}
+        request.Headers.Add("{{baseName}}", csrfToken);
+{{/headerParams}}
+        using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        response.EnsureSuccessStatusCode();
+    }
+{{/operation}}{{/operations}}
+}
+
+[JsonSerializable(typeof(BrowserMetrics))]
+internal partial class BrowserMetricsJsonContext : JsonSerializerContext;

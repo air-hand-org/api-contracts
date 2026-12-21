@@ -1,0 +1,31 @@
+{{>partial_header}}
+#nullable enable
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+
+namespace {{modelPackage}};
+{{#models}}{{#model}}
+
+{{^additionalPropertiesType}}
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+{{/additionalPropertiesType}}
+public sealed class {{classname}}
+{
+{{#vars}}
+    [JsonPropertyName("{{baseName}}")]
+{{#required}}
+    [JsonRequired]
+{{/required}}
+{{#minLength}}
+    [MinLength({{minLength}})]
+{{/minLength}}
+{{^required}}
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+{{/required}}
+    public {{#required}}{{#isString}}required {{/isString}}{{/required}}{{{dataType}}}{{^required}}?{{/required}} {{name}} { get; init; }
+{{^-last}}
+
+{{/-last}}
+{{/vars}}
+}
+{{/model}}{{/models}}

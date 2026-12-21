@@ -1,0 +1,29 @@
+generatorName: aspnetcore
+inputSpec: openapi/jobdeck/rum/v1/metrics.yaml
+outputDir: packages/jobdeck/rum/csharp/Generated
+templateDir: openapi/jobdeck/rum/v1/templates
+files:
+  client.mustache:
+    templateType: API
+    destinationFilename: Client.cs
+inlineSchemaNameMappings:
+  BrowserMetrics_wasm: WasmTiming
+additionalProperties:
+  packageName: Jobdeck.Rum.V1
+  sourceFolder: .
+  aspnetCoreVersion: '10.0'
+  buildTarget: library
+  classModifier: abstract
+  operationModifier: abstract
+  operationResultTask: true
+  nullableReferenceTypes: true
+  useNewtonsoft: false
+  useSwashbuckle: false
+globalProperties:
+  apis: ''
+  models: ''
+  supportingFiles: ValidateModelStateAttribute.cs
+  apiDocs: false
+  modelDocs: false
+  apiTests: false
+  modelTests: false

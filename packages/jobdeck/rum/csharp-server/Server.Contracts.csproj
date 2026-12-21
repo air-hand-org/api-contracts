@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Jobdeck.Rum.Server.Contracts</AssemblyName>
+    <PackageId>Jobdeck.Rum.Server.Contracts</PackageId>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/air-hand-org/api-contracts</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    <ProjectReference Include="../csharp/Contracts.csproj"/>
+    <Compile Include="../csharp/Generated/**/Attributes/*.cs;../csharp/Generated/**/Controllers/DefaultApi.cs"/>
+    <None Include="../../../../LICENSE" Pack="true" PackagePath=""/>
+  </ItemGroup>
+</Project>

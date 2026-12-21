@@ -2,6 +2,26 @@
 
 Shared API definitions and generated client/server contract packages.
 
+## RUM C# contracts
+
+Edit [`metrics.yaml`](openapi/jobdeck/rum/v1/metrics.yaml) and run
+`mise exec -- make openapi-generate` to regenerate the versioned C# client,
+DTOs, and MVC controller. This uses the pinned OpenAPI Generator without npm
+for RUM generation.
+
+Browser clients reference `Jobdeck.Rum.Contracts`. Pass a same-origin
+`HttpClient` to `Jobdeck.Rum.V1.Client.BrowserMetricsClient` and call
+`ReportBrowserMetricsAsync(metrics, csrfToken, cancellationToken)`. An HTTP
+error is surfaced as `HttpRequestException`. The browser package does not
+reference ASP.NET Core.
+
+Server hosts reference `Jobdeck.Rum.Server.Contracts`, inherit
+`Jobdeck.Rum.V1.Controllers.DefaultApiController`, and override
+`ReportBrowserMetrics`. Register MVC with `AddControllers()` and map it with
+`MapControllers()`. The host supplies antiforgery validation, request and rate
+limits, numeric and cross-field validation (including at least one measurement),
+and metrics collection. The generated contract is not a full OpenAPI validator.
+
 ## Licensing
 
 Original project code is licensed under MIT; see [LICENSE](LICENSE).
