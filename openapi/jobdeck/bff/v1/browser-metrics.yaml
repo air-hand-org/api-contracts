@@ -3,7 +3,7 @@ info:
   title: Jobdeck BFF browser metrics
   version: 1.0.0
 paths:
-  /telemetry/browser-metrics:
+  /rum/v1/metrics:
     post:
       operationId: reportBrowserMetrics
       description: Same-origin reports from anonymous or authenticated browsers. Authentication state is derived by the BFF.
