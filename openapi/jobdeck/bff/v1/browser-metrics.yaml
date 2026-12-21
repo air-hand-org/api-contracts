@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Jobdeck BFF browser metrics
+  version: 1.0.0
+paths:
+  /telemetry/browser-metrics:
+    post:
+      operationId: reportBrowserMetrics
+      description: Same-origin reports from anonymous or authenticated browsers. Authentication state is derived by the BFF.
+      parameters:
+        - in: header
+          name: X-CSRF-TOKEN
+          required: true
+          schema: { type: string, minLength: 1 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrowserMetrics'
+            example:
+              page: home
+              lcpMs: 850.5
+      responses:
+        '204': { description: Report accepted }
+        '400': { description: Invalid report or antiforgery token }
+        '403': { description: Forbidden request }
+        '413': { description: Payload too large }
+        '415': { description: Unsupported content type }
+        '429': { description: Rate limit exceeded }
+components:
+  schemas:
+    BrowserMetrics:
+      type: object
+      description: Omit unavailable measurements. Send each observation only once per document or WASM startup.
+      additionalProperties: false
+      required: [page]
+      minProperties: 2
+      properties:
+        page:
+          type: string
+          description: Server-allowlisted page category, never a URL or identifier.
+          minLength: 1
+        ttfbMs: { type: number, minimum: 0 }
+        fcpMs: { type: number, minimum: 0 }
+        domContentLoadedMs: { type: number, minimum: 0 }
+        lcpMs: { type: number, minimum: 0 }
+        inpMs: { type: number, minimum: 0 }
+        cls: { type: number, minimum: 0 }
+        assets:
+          $ref: '#/components/schemas/AssetTiming'
+        wasm:
+          type: object
+          additionalProperties: false
+          required: [durationMs]
+          properties:
+            durationMs: { type: number, minimum: 0 }
+            framework:
+              $ref: '#/components/schemas/AssetTiming'
+    AssetTiming:
+      type: object
+      additionalProperties: false
+      required: [durationMs, transferBytes, classifiableCount, cachedCount]
+      properties:
+        durationMs: { type: number, minimum: 0 }
+        transferBytes: { type: integer, format: int64, minimum: 0 }
+        classifiableCount: { type: integer, minimum: 0 }
+        cachedCount:
+          type: integer
+          minimum: 0
+          description: Must not exceed classifiableCount. Omit the ratio when classifiableCount is zero.
