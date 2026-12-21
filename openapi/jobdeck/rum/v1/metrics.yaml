@@ -1,12 +1,12 @@
 openapi: 3.0.3
 info:
-  title: Jobdeck BFF browser metrics
+  title: Jobdeck RUM metrics
   version: 1.0.0
 paths:
   /rum/v1/metrics:
     post:
       operationId: reportBrowserMetrics
-      description: Same-origin reports from anonymous or authenticated browsers. Authentication state is derived by the BFF.
+      description: Same-origin reports from anonymous or authenticated browsers. Authentication state is derived by the server.
       parameters:
         - in: header
           name: X-CSRF-TOKEN
