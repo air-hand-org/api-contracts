@@ -3,7 +3,7 @@ idiomatic_version_file_enable_tools = ["dotnet"]
 
 [tools]
 go = "1.27.5"
-"go:github.com/evanw/esbuild/cmd/esbuild" = "v0.25.12"
+"go:github.com/evanw/esbuild/cmd/esbuild" = "v0.28.2"
 java = "21"
 buf = "1.76.0"
 grpcurl = "1.9.4"
