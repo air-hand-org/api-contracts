@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/bff/v1.0.1...packages/jobdeck/bff/v1.0.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency google.protobuf to 3.37.1 ([#195](https://github.com/air-hand-org/api-contracts/issues/195)) ([c973ccd](https://github.com/air-hand-org/api-contracts/commit/c973ccd04a46fdde1473af3a5ba539a3e8c0ffde))
+
 ## [1.0.1](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/bff/v1.0.0...packages/jobdeck/bff/v1.0.1) (2026-12-13)
 
 
