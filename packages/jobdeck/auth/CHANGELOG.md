@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.5](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/auth/v1.6.4...packages/jobdeck/auth/v1.6.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency google.protobuf to 3.37.1 ([#195](https://github.com/air-hand-org/api-contracts/issues/195)) ([c973ccd](https://github.com/air-hand-org/api-contracts/commit/c973ccd04a46fdde1473af3a5ba539a3e8c0ffde))
+* **deps:** update module google.golang.org/grpc to v1.86.0 ([#178](https://github.com/air-hand-org/api-contracts/issues/178)) ([14116e5](https://github.com/air-hand-org/api-contracts/commit/14116e5c8865e249c2355a5fe108870331d4bf7b))
+
 ## [1.6.4](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/auth/v1.6.3...packages/jobdeck/auth/v1.6.4) (2026-12-13)
 
 
