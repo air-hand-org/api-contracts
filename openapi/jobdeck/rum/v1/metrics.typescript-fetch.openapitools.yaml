@@ -1,6 +1,6 @@
 generatorName: typescript-fetch
 inputSpec: openapi/jobdeck/rum/v1/metrics.yaml
-outputDir: artifacts/rum/typescript-fetch
+outputDir: packages/jobdeck/rum/typescript-fetch
 inlineSchemaNameMappings:
   BrowserMetrics_wasm: WasmTiming
 globalProperties:

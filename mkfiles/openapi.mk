@@ -6,7 +6,7 @@ RUM_PROJECT_DIR := packages/jobdeck/rum/csharp
 openapi-clean:
 	@for output_dir in $(OPENAPI_OUTPUT_DIRS); do \
 		case "$$output_dir" in \
-			packages/*|artifacts/rum/typescript-fetch) rm -rf -- "$$output_dir" ;; \
+			packages/*) rm -rf -- "$$output_dir" ;; \
 			*) echo "refusing to clean unexpected OpenAPI output directory: $$output_dir" >&2; exit 1 ;; \
 		esac; \
 	done

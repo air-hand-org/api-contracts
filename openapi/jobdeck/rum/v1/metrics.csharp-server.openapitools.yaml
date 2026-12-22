@@ -1,6 +1,7 @@
 generatorName: aspnetcore
 inputSpec: openapi/jobdeck/rum/v1/metrics.yaml
 outputDir: packages/jobdeck/rum/csharp/Generated
+# The stock model uses DataMember, not System.Text.Json attributes for the wire contract.
 templateDir: openapi/jobdeck/rum/v1/templates
 inlineSchemaNameMappings:
   BrowserMetrics_wasm: WasmTiming

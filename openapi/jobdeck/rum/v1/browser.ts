@@ -1,4 +1,4 @@
-import { Configuration, DefaultApi, ResponseError, type BrowserMetrics } from '../../../../artifacts/rum/typescript-fetch/index';
+import { Configuration, DefaultApi, ResponseError, type BrowserMetrics } from '../../../../packages/jobdeck/rum/typescript-fetch/index';
 
 const api = new DefaultApi(new Configuration({ basePath: '' }));
 

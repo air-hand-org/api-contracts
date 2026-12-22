@@ -36,6 +36,16 @@ test('published NuGet consumer serves the module and receives reports', { timeou
   const metrics = { page: 'home', lcpMs: 0, wasm: { durationMs: 5 } };
   assert.equal((await reportBrowserMetrics(metrics, 'test-token')).status, 204);
   assert.equal((await reportBrowserMetrics(metrics, 'wrong-token')).status, 400);
+  for (const invalid of [
+    { ...metrics, extra: true },
+    { ...metrics, wasm: { ...metrics.wasm, extra: true } },
+    { ...metrics, assets: { durationMs: 0 } },
+  ]) {
+    assert.equal((await fetch(origin + '/rum/v1/metrics', {
+      method: 'POST', headers: { 'X-CSRF-TOKEN': 'test-token', 'Content-Type': 'application/json' },
+      body: JSON.stringify(invalid),
+    })).status, 400);
+  }
   assert.equal((await fetch(origin + '/rum/v1/metrics', {
     method: 'POST', headers: { 'X-CSRF-TOKEN': 'test-token' }, body: 'not JSON',
   })).status, 415);
