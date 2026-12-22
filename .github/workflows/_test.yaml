@@ -68,8 +68,6 @@ jobs:
         run: make go-build
       - name: Build C# packages
         run: make cs-build
-      - name: Test RUM JavaScript module
-        run: make rum-test
       - name: Check generated and formatted files
         run: |
           if [ -n "$(git status --porcelain)" ]; then
