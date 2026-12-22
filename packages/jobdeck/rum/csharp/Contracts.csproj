@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    <Content Include="Generated/wwwroot/**" Link="wwwroot/%(RecursiveDir)%(Filename)%(Extension)"/>
     <None Include="../../../../LICENSE" Pack="true" PackagePath=""/>
   </ItemGroup>
 </Project>

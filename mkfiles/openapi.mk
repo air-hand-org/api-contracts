@@ -1,6 +1,6 @@
 OPENAPI_CONFIGS := $(shell find openapi -type f -name '*.openapitools.yaml' | sort)
 OPENAPI_OUTPUT_DIRS := $(shell awk '/^outputDir:/{print $$2}' $(OPENAPI_CONFIGS))
-RUM_PROJECT_DIR := packages/jobdeck/rum/csharp
+RUM_GENERATED_DIR := $(shell awk '/^outputDir:/{print $$2}' openapi/jobdeck/rum/v1/metrics.csharp-server.openapitools.yaml)
 
 .PHONY: openapi-clean
 openapi-clean:
@@ -10,7 +10,6 @@ openapi-clean:
 			*) echo "refusing to clean unexpected OpenAPI output directory: $$output_dir" >&2; exit 1 ;; \
 		esac; \
 	done
-	@rm -f -- $(RUM_PROJECT_DIR)/wwwroot/metrics.js
 
 .PHONY: openapi-generate
 openapi-generate: openapi-clean
@@ -24,8 +23,8 @@ openapi-generate: openapi-clean
 		fi; \
 		mise exec -- openapi-generator-cli generate -c "$$config" || exit $$?; \
 	done
-	@mkdir -p $(RUM_PROJECT_DIR)/wwwroot
+	@# The generator's post-processing hook runs per file, not after generation.
 	mise exec -- esbuild \
 		openapi/jobdeck/rum/v1/browser.ts --bundle --platform=browser --format=esm --minify \
 		--banner:js='// Generated from openapi/jobdeck/rum/v1/metrics.yaml; do not edit.' \
-		--outfile=$(RUM_PROJECT_DIR)/wwwroot/metrics.js
+		--outfile=$(RUM_GENERATED_DIR)/wwwroot/metrics.js

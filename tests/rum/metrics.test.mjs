@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
-const path = 'packages/jobdeck/rum/csharp/wwwroot/metrics.js';
+const path = 'packages/jobdeck/rum/csharp/Generated/wwwroot/metrics.js';
 const source = await readFile(path, 'utf8');
 const { reportBrowserMetrics } = await import(`data:text/javascript,${encodeURIComponent(source)}`);
 
