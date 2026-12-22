@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.5](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/job/v1.3.4...packages/jobdeck/job/v1.3.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency google.protobuf to 3.37.1 ([#195](https://github.com/air-hand-org/api-contracts/issues/195)) ([c973ccd](https://github.com/air-hand-org/api-contracts/commit/c973ccd04a46fdde1473af3a5ba539a3e8c0ffde))
+
 ## [1.3.4](https://github.com/air-hand-org/api-contracts/compare/packages/jobdeck/job/v1.3.3...packages/jobdeck/job/v1.3.4) (2026-12-16)
 
 
