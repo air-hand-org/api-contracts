@@ -1,0 +1,10 @@
+generatorName: typescript-fetch
+inputSpec: openapi/jobdeck/rum/v1/metrics.yaml
+outputDir: packages/jobdeck/rum/typescript-fetch
+inlineSchemaNameMappings:
+  BrowserMetrics_wasm: WasmTiming
+globalProperties:
+  apiDocs: false
+  modelDocs: false
+  apiTests: false
+  modelTests: false

@@ -26,6 +26,11 @@
     "packages/jobdeck/job": {
       "package-name": "jobdeck-job",
       "component": "packages/jobdeck/job"
+    },
+    "packages/jobdeck/rum": {
+      "package-name": "jobdeck-rum",
+      "component": "packages/jobdeck/rum",
+      "initial-version": "1.0.0"
     }
   }
 }
