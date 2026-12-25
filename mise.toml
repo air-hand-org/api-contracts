@@ -9,7 +9,7 @@ buf = "1.76.0"
 grpcurl = "1.9.4"
 watchexec = "2.9.1"
 uv = "0.14.0"
-"pipx:openapi-generator-cli" = "7.26.0"
+"pipx:openapi-generator-cli" = "7.28.0"
 "npm:quicktype" = "26.0.0"
 
 powershell = '7.7.1'
